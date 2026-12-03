@@ -3,12 +3,12 @@ using AoC.Shared;
 
 Solution[] solutions =
 [
-    new AoC2026.Day01.PartOne("Day01/input.txt"),
-    new AoC2026.Day01.PartTwo("Day01/input.txt"),
-    new AoC2026.Day02.PartOne("Day02/input.txt"),
-    new AoC2026.Day02.PartTwo("Day02/input.txt"),
-    //new AoC2026.Day03.PartOne("Day03/input.txt"),
-    //new AoC2026.Day03.PartTwo("Day03/input.txt"),
+    //new AoC2026.Day01.PartOne("Day01/input.txt"),
+    //new AoC2026.Day01.PartTwo("Day01/input.txt"),
+    //new AoC2026.Day02.PartOne("Day02/input.txt"),
+    //new AoC2026.Day02.PartTwo("Day02/input.txt"),
+    new AoC2026.Day03.PartOne("Day03/input.txt"),
+    new AoC2026.Day03.PartTwo("Day03/input.txt"),
     //new AoC2026.Day04.PartOne("Day04/input.txt"),
     //new AoC2026.Day04.PartTwo("Day04/input.txt"),
     //new AoC2026.Day05.PartOne("Day05/input.txt"),
