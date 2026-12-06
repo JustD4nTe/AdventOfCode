@@ -24,12 +24,12 @@ public class PartTwo(string input) : Solution(input)
                 var p2 = p with { X = p.X + i, Y = p.Y + i };
                 var p3 = p with { Y = p.Y + i };
 
-                if (CheckIfSquareExists(map, p1, p2, p3))
+                if (CheckIfTreesExists(map, p1, p2, p3))
                     squareCounter++;
             }
 
             // get all trees in right bottom corner from current tree
-            var candidates = trees.Where(x => x.X > p.X && x.Y >= p.Y);
+            var candidates = trees.Where(x => x.X > p.X && x.Y > p.Y);
 
             foreach (var candidate in candidates)
             {
@@ -53,10 +53,8 @@ public class PartTwo(string input) : Solution(input)
         return squareCounter;
     }
 
-    private static bool CheckIfSquareExists(Grid2D<char> map, Position2D p1, Position2D p2, Position2D p3)
-        => map.IsValid(p1) && map[p1] == '#'
-            && map.IsValid(p2) && map[p2] == '#'
-            && map.IsValid(p3) && map[p3] == '#';
+    private static bool CheckIfTreesExists(Grid2D<char> map, params Position2D[] trees)
+        => trees.All(x => map.IsValid(x) && map[x] == '#');
 
     private static IEnumerable<Position2D> GetAllTrees(Grid2D<char> map)
     {

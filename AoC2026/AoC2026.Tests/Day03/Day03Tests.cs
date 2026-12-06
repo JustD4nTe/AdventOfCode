@@ -21,7 +21,6 @@ public class Day03Tests
     }
 
     [Theory]
-    
     [InlineData("Day03/TestInput_a.txt", 1)]
     [InlineData("Day03/TestInput_k.txt", 1)]
     [InlineData("Day03/TestInput_l.txt", 1)]
