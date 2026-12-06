@@ -1,5 +1,3 @@
-using System.Collections;
-using AoC.Shared.Types;
 using AoC.Shared.ValueObjects;
 
 namespace AoC.Shared.Helpers;
@@ -22,7 +20,7 @@ public static class ArrayHelper
     }
 
     public static T[][] InitMap<T>(int length, int height)
-        => Enumerable.Range(0, height).Select(x => new T[length]).ToArray();
+        => [.. Enumerable.Range(0, height).Select(x => new T[length])];
 
     public static void Fill<T>(T[][] map, Span<Position2D> positions, T value)
     {
