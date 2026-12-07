@@ -1,12 +1,13 @@
 using AoC.Shared;
 using AoC.Shared.ValueObjects;
+using System.Data;
 
 namespace AoC2026.Day07;
 
 public class PartOne(string input) : Solution(input)
 {
-    private static Dictionary<string, Instruction> _instructions = [];
-    private static Dictionary<string, Position2D> _knownLocations = [];
+    private static readonly Dictionary<string, Instruction> _instructions = [];
+    private static readonly Dictionary<string, Position2D> _knownLocations = [];
 
     public override long Solve()
     {
@@ -14,20 +15,21 @@ public class PartOne(string input) : Solution(input)
 
         foreach (var line in rawInput)
         {
-            var buff = line.Split(' ');
+            var buff = line.Split(' ', ',');
 
-            if (buff[2] == "at")
+            _instructions[buff[0]] = buff switch
             {
-                _instructions[buff[0]] = new InstructionLocation(buff[^1]);
-            }
-            else if (buff[2] == "between")
-            {
-                _instructions[buff[0]] = new InstructionBetween(buff[3], buff[5]);
-            }
-            else
-            {
-                _instructions[buff[0]] = new InstructionAdjustLocation(buff[2], buff[^1]);
-            }
+                [_, "is", "at", var x1, var y1] 
+                    => new InstructionLocation(new Position2D(int.Parse(x1), int.Parse(y1))),
+
+                [_, "is", "between", var locationA, "and", var locationB] 
+                    => new InstructionBetween(locationA, locationB),
+
+                [_, "is", var x2, var y2, "from", var locationC] 
+                    => new InstructionAdjustLocation(new Vector(int.Parse(x2), int.Parse(y2)), locationC),
+
+                _ => throw new NotImplementedException()
+            };
         }
 
         var temp = _instructions["SHOVEL"].GetLocation();
@@ -40,68 +42,44 @@ public class PartOne(string input) : Solution(input)
     private abstract class Instruction()
     {
         public abstract Position2D GetLocation();
+
+        protected static Position2D TryGetLocation(string location)
+        {
+            if (!_knownLocations.TryGetValue(location, out var locationValue))
+            {
+                locationValue = _instructions[location].GetLocation();
+                _knownLocations[location] = locationValue;
+            }
+
+            return locationValue;
+        }
     }
 
-    private class InstructionLocation : Instruction
+    private class InstructionLocation(Position2D Position) : Instruction
     {
-        public readonly Position2D Position;
-
-        public InstructionLocation(string p)
-        {
-            var buff = p.Split(",");
-            Position = new(int.Parse(buff[0]), int.Parse(buff[1]));
-        }
-
         public override Position2D GetLocation()
         {
             return Position;
         }
     };
 
-    private class InstructionAdjustLocation : Instruction
+    private class InstructionBetween(string LocationA, string LocationB) : Instruction
     {
-        public readonly Vector Vector;
-        public readonly string BaseLocation;
-
-        public InstructionAdjustLocation(string v, string baseLocation)
-        {
-            var buff = v.Split(",");
-            Vector = new(int.Parse(buff[0]), int.Parse(buff[1]));
-            BaseLocation = baseLocation;
-        }
-
         public override Position2D GetLocation()
         {
-            if (!_knownLocations.TryGetValue(BaseLocation, out var p))
-            {
-                p = _instructions[BaseLocation].GetLocation();
-                _knownLocations[BaseLocation] = p;
-            }
+            var locationValueA = TryGetLocation(LocationA);
+            var locationValueB = TryGetLocation(LocationB);
 
-            return Vector.CalculatePosition(p);
+            return new((locationValueA.X + locationValueB.X) / 2, (locationValueA.Y + locationValueB.Y) / 2);
         }
     };
 
-    private class InstructionBetween(string LocationA, string LocationB) : Instruction
+    private class InstructionAdjustLocation(Vector Vector, string BaseLocation) : Instruction
     {
-        public readonly string LocationA = LocationA;
-        public readonly string LocationB = LocationB;
-
         public override Position2D GetLocation()
         {
-            if (!_knownLocations.TryGetValue(LocationA, out var locationA))
-            {
-                locationA = _instructions[LocationA].GetLocation();
-                _knownLocations[LocationA] = locationA;
-            }
-
-            if (!_knownLocations.TryGetValue(LocationB, out var locationB))
-            {
-                locationB = _instructions[LocationB].GetLocation();
-                _knownLocations[LocationB] = locationB;
-            }
-
-            return new((locationA.X + locationB.X) / 2, (locationA.Y + locationB.Y) / 2);
+            var locationValue = TryGetLocation(BaseLocation);
+            return Vector.CalculatePosition(locationValue);
         }
     };
 }

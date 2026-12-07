@@ -16,7 +16,7 @@ Solution[] solutions =
     //new AoC2026.Day06.PartOne("Day06/input.txt"),
     //new AoC2026.Day06.PartTwo("Day06/input.txt", [new(47, 30), new(29, 59), new(56, 35)], 2026),
     new AoC2026.Day07.PartOne("Day07/input.txt"),
-    //new AoC2026.Day07.PartTwo("Day07/input.txt"),
+    new AoC2026.Day07.PartTwo("Day07/input.txt"),
     //new AoC2026.Day08.PartOne("Day08/input.txt"),
     //new AoC2026.Day08.PartTwo("Day08/input.txt"),
     //new AoC2026.Day09.PartOne("Day09/input.txt"),
