@@ -1,4 +1,3 @@
-using AoC.Shared.ValueObjects;
 using AoC2026.Day06;
 
 namespace AoC2026.Tests.Day06;
